@@ -26,3 +26,5 @@ def finite(values):
         raise ValueError("Nonfinite result")
 
 
+LENGTH = "Episode_Length_minutes"
+TARGET = "Listening_Time_minutes"
