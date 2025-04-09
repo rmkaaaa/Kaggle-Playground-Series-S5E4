@@ -28,3 +28,7 @@ def finite(values):
 
 LENGTH = "Episode_Length_minutes"
 TARGET = "Listening_Time_minutes"
+
+
+def features(df):
+    x = df.drop(columns=["id", TARGET], errors="ignore").copy()
