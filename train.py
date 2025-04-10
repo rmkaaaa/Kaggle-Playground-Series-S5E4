@@ -33,3 +33,5 @@ TARGET = "Listening_Time_minutes"
 def features(df):
     x = df.drop(columns=["id", TARGET], errors="ignore").copy()
     x["episode"] = x.pop("Episode_Title").str.extract(r"(\d+)", expand=False).astype(float)
+    for col in ["Guest_Popularity_percentage", "Host_Popularity_percentage"]:
+        x[col] = x[col].where(x[col].between(0, 100))
