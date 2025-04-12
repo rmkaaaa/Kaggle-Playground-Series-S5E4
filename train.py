@@ -35,3 +35,4 @@ def features(df):
     x["episode"] = x.pop("Episode_Title").str.extract(r"(\d+)", expand=False).astype(float)
     for col in ["Guest_Popularity_percentage", "Host_Popularity_percentage"]:
         x[col] = x[col].where(x[col].between(0, 100))
+    x["unknown_guest"] = x.Guest_Popularity_percentage.isna().astype(int)
