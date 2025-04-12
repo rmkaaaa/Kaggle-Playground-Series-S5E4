@@ -36,3 +36,5 @@ def features(df):
     for col in ["Guest_Popularity_percentage", "Host_Popularity_percentage"]:
         x[col] = x[col].where(x[col].between(0, 100))
     x["unknown_guest"] = x.Guest_Popularity_percentage.isna().astype(int)
+    x["ad_rate"] = 60 * x.Number_of_Ads / x[LENGTH].clip(lower=1)
+    return x
