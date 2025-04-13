@@ -48,3 +48,9 @@ def encode(x, z):
             codes = pd.Categorical(frame[col], categories=levels).codes
             frame[col] = np.where(codes < 0, np.nan, codes)
     return cats
+
+
+def boost(x, y, z, cats, leaves):
+    model = HistGradientBoostingRegressor(categorical_features=cats, max_leaf_nodes=leaves,
+                                          max_iter=100, random_state=SEED)
+    return model.fit(x, y).predict(z)
