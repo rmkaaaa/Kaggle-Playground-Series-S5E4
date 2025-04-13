@@ -38,3 +38,13 @@ def features(df):
     x["unknown_guest"] = x.Guest_Popularity_percentage.isna().astype(int)
     x["ad_rate"] = 60 * x.Number_of_Ads / x[LENGTH].clip(lower=1)
     return x
+
+
+def encode(x, z):
+    cats = list(x.select_dtypes("object"))
+    for col in cats:
+        levels = x[col].dropna().unique()
+        for frame in [x, z]:
+            codes = pd.Categorical(frame[col], categories=levels).codes
+            frame[col] = np.where(codes < 0, np.nan, codes)
+    return cats
