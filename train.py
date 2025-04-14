@@ -59,3 +59,6 @@ def boost(x, y, z, cats, leaves):
 def candidates(train, future):
     y = train[TARGET]
     yield "mean", np.full(len(future), y.mean())
+    fill = train[LENGTH].median()
+    model = LinearRegression().fit(train[[LENGTH]].fillna(fill), y)
+    yield "length", model.predict(future[[LENGTH]].fillna(fill))
