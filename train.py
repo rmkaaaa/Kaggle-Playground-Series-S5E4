@@ -62,3 +62,7 @@ def candidates(train, future):
     fill = train[LENGTH].median()
     model = LinearRegression().fit(train[[LENGTH]].fillna(fill), y)
     yield "length", model.predict(future[[LENGTH]].fillna(fill))
+    x, z = features(train), features(future)
+    cats = encode(x, z)
+    yield "numeric", boost(x.drop(columns=cats), y, z.drop(columns=cats), [], 12)
+    yield "full", boost(x, y, z, cats, 12)
