@@ -66,3 +66,4 @@ def candidates(train, future):
     cats = encode(x, z)
     yield "numeric", boost(x.drop(columns=cats), y, z.drop(columns=cats), [], 12)
     yield "full", boost(x, y, z, cats, 12)
+    yield "wide", boost(x, y, z, cats, 31)
