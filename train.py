@@ -67,3 +67,8 @@ def candidates(train, future):
     yield "numeric", boost(x.drop(columns=cats), y, z.drop(columns=cats), [], 12)
     yield "full", boost(x, y, z, cats, 12)
     yield "wide", boost(x, y, z, cats, 31)
+
+
+def score(y, p):
+    finite(p)
+    return dict(rmse=np.sqrt(np.mean((y - p)**2)), mae=np.mean(np.abs(y - p)))
