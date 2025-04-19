@@ -81,3 +81,14 @@ def submit(test, pred):
     finite(pred)
     sample[TARGET] = pred
     sample.to_csv("submission.csv", index=False)
+
+
+def main():
+    df, test = read("train"), read("test")
+    unique(df.id)
+    unique(test.id)
+    train, valid = train_test_split(df, test_size=.2, random_state=SEED)
+    results = {k: score(valid[TARGET], p) for k, p in candidates(train, valid)}
+    scores = pd.DataFrame(results).T
+    print(scores, flush=True)
+    scores.to_csv("scores.csv")
