@@ -72,3 +72,12 @@ def candidates(train, future):
 def score(y, p):
     finite(p)
     return dict(rmse=np.sqrt(np.mean((y - p)**2)), mae=np.mean(np.abs(y - p)))
+
+
+def submit(test, pred):
+    sample = read("sample_submission")
+    if not sample.id.equals(test.id):
+        raise ValueError("Order mismatch")
+    finite(pred)
+    sample[TARGET] = pred
+    sample.to_csv("submission.csv", index=False)
