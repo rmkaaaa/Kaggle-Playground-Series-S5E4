@@ -92,3 +92,5 @@ def main():
     scores = pd.DataFrame(results).T
     print(scores, flush=True)
     scores.to_csv("scores.csv")
+    best = scores.rmse.idxmin()
+    submit(test, next(p for k, p in candidates(df, test) if k == best))
