@@ -94,3 +94,7 @@ def main():
     scores.to_csv("scores.csv")
     best = scores.rmse.idxmin()
     submit(test, next(p for k, p in candidates(df, test) if k == best))
+
+
+if __name__ == "__main__":
+    main()
