@@ -1,0 +1,14 @@
+import unittest
+import train as t
+import numpy as np
+import pandas as pd
+
+s = pd.read_csv("scores.csv", index_col=0)
+out = pd.read_csv("submission.csv")
+template = t.read("sample_submission")
+x = t.features(t.read("test"))
+
+
+class Checks(unittest.TestCase):
+    def test_scores(self):
+        self.assertFalse(s.isna().any().any())
