@@ -15,3 +15,6 @@ class Checks(unittest.TestCase):
 
     def test_episode_count(self):
         self.assertTrue(len(out)==250000)
+
+    def test_error_metric_ordering(self):
+        self.assertTrue(s.rmse.ge(s.mae).all())
