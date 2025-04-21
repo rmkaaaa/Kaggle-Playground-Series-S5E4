@@ -12,3 +12,6 @@ x = t.features(t.read("test"))
 class Checks(unittest.TestCase):
     def test_scores(self):
         self.assertFalse(s.isna().any().any())
+
+    def test_episode_count(self):
+        self.assertTrue(len(out)==250000)
