@@ -18,3 +18,6 @@ class Checks(unittest.TestCase):
 
     def test_error_metric_ordering(self):
         self.assertTrue(s.rmse.ge(s.mae).all())
+
+    def test_model_count(self):
+        self.assertTrue(len(s)==5)
