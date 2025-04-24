@@ -21,3 +21,6 @@ class Checks(unittest.TestCase):
 
     def test_model_count(self):
         self.assertTrue(len(s)==5)
+
+    def test_identifier_exclusion(self):
+        self.assertTrue("id" not in x)
