@@ -24,3 +24,6 @@ class Checks(unittest.TestCase):
 
     def test_identifier_exclusion(self):
         self.assertTrue("id" not in x)
+
+    def test_label_exclusion(self):
+        self.assertTrue(t.TARGET not in x)
