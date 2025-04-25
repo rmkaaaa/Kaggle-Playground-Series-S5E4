@@ -27,3 +27,6 @@ class Checks(unittest.TestCase):
 
     def test_label_exclusion(self):
         self.assertTrue(t.TARGET not in x)
+
+    def test_ad_density(self):
+        self.assertTrue(x.ad_rate.dropna().ge(0).all())
