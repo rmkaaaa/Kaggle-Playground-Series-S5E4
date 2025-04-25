@@ -30,3 +30,6 @@ class Checks(unittest.TestCase):
 
     def test_ad_density(self):
         self.assertTrue(x.ad_rate.dropna().ge(0).all())
+
+    def test_episode_parsing(self):
+        self.assertTrue(x.episode.notna().any())
