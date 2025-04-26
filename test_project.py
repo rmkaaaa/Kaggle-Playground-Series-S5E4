@@ -33,3 +33,6 @@ class Checks(unittest.TestCase):
 
     def test_episode_parsing(self):
         self.assertTrue(x.episode.notna().any())
+
+    def test_template_schema(self):
+        self.assertTrue(list(out)==list(template))
